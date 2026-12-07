@@ -220,7 +220,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <!-- COMPONENT: button-primary -->
               <a href="#foro" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">forum</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">foro-reddit</span>
                 <span data-design-text-token="label-lg" data-i18n="ctaShare">Compartir experiencia anónima</span>
               </a>
 
@@ -228,6 +228,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <a href="#derechos" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-body-lg" aria-hidden="true">gavel</span>
                 <span data-design-text-token="label-lg" data-i18n="ctaRights">Conocer mis derechos</span>
+                <!-- Tarjeta de ejemplo con botón de lectura en voz alta -->
+<div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 20px; max-width: 700px; margin: 20px auto; font-family: system-ui, sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px;">
+    <h3 style="margin: 0; color: #0f766e; font-size: 18px;">Tus derechos de salud materna en RD</h3>
+    
+    <!-- Botón de bocina -->
+    <button id="btn-voz-derechos" onclick="alternarLectura('texto-derechos', 'btn-voz-derechos')" style="background: #0f766e; color: white; border: none; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+      🔊 Escuchar
+    </button>
+  </div>
+
+  <p id="texto-derechos" style="margin: 0; color: #1e293b; font-size: 15px; line-height: 1.5;">
+    Según el artículo 61 de la Constitución Dominicana y el artículo 12 de la CEDAW, toda mujer embarazada tiene derecho a recibir atención médica prenatal, parto y posparto de forma digna y gratuita, sin importar su nacionalidad o estatus migratorio.
+  </p>
+</div>
+
+<script>
+  let leyendoAhora = false;
+
+  function alternarLectura(idTexto, idBoton) {
+    const synth = window.speechSynthesis;
+    const boton = document.getElementById(idBoton);
+
+    // Si ya está hablando, lo detiene
+    if (synth.speaking || leyendoAhora) {
+      synth.cancel();
+      leyendoAhora = false;
+      boton.innerHTML = "🔊 Escuchar";
+      boton.style.background = "#0f766e";
+      return;
+    }
+
+    const texto = document.getElementById(idTexto).innerText;
+    const mensaje = new SpeechSynthesisUtterance(texto);
+    
+    // Configurar voz en español
+    mensaje.lang = 'es-ES';
+    mensaje.rate = 0.95; // Velocidad ligeramente pausada para mayor claridad
+
+    // Restaurar el botón cuando termine de leer
+    mensaje.onend = function() {
+      leyendoAhora = false;
+      boton.innerHTML = "🔊 Escuchar";
+      boton.style.background = "#0f766e";
+    };
+
+    leyendoAhora = true;
+    boton.innerHTML = "⏹️ Detener";
+    boton.style.background = "#be123c"; // Cambia a tono rojo suave mientras habla
+    synth.speak(mensaje);
+  }
+</script>
+
               </a>
             </div>
           </div>
