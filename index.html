@@ -290,11 +290,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <h2 style="font-size: 24px; color: #0f172a; margin-bottom: 8px;">Foro Comunitario (Hilos de Apoyo)</h2>
   <p style="color: #475569; font-size: 14px; margin-bottom: 20px;">Comparte tu experiencia de forma anónima o responde en los hilos para brindar orientación.</p>
 
-  <!-- Formulario para nuevo testimonio -->
+  <!-- Formulario para nuevo testimonio empezando por Asunto -->
   <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
-    <input id="post-alias" type="text" placeholder="Alias (ej. Marie, Anónimo)" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px;">
-    <textarea id="post-text" rows="3" placeholder="Escribe aquí tu testimonio o consulta..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px;"></textarea>
-    <button onclick="crearPublicacion()" style="background: #0f766e; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;">Publicar testimonio</button>
+    <input id="post-subject" type="text" placeholder="Asunto o título de tu caso (ej. Duda sobre chequeo prenatal sin documentos)" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 15px; font-weight: 600;">
+    <textarea id="post-text" rows="3" placeholder="Cuéntanos aquí los detalles de tu experiencia o consulta..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px;"></textarea>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <input id="post-alias" type="text" placeholder="Tu alias (opcional, por defecto: Anónimo)" style="flex: 1; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
+      <button onclick="crearPublicacion()" style="background: #0f766e; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer;">Publicar hilo</button>
+    </div>
   </div>
 
   <!-- Contenedor de publicaciones -->
@@ -302,12 +305,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </section>
 
 <script>
-  let posts = JSON.parse(localStorage.getItem('foro_reddit_rd')) || [
+  let posts = JSON.parse(localStorage.getItem('foro_reddit_rd_v2')) || [
     {
       id: 1,
+      asunto: "¿Pueden negarme la atención prenatal en un hospital si no tengo documentos?",
+      contenido: "Tengo 6 meses de embarazo y me da miedo ir al chequeo porque escuché que están pidiendo papeles en la entrada. ¿Alguien sabe qué derechos me protegen?",
       autor: "Marie, 24 años",
       flair: "Salud Materna",
-      contenido: "Tengo 6 meses de embarazo y me da miedo ir al chequeo prenatal porque escuché que están pidiendo documentos en la entrada del hospital. ¿Alguien sabe si me pueden negar la atención?",
       votos: 14,
       comentarios: [
         {
@@ -332,25 +336,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   ];
 
   function guardarYRenderizar() {
-    localStorage.setItem('foro_reddit_rd', JSON.stringify(posts));
+    localStorage.setItem('foro_reddit_rd_v2', JSON.stringify(posts));
     renderizarForo();
   }
 
   function crearPublicacion() {
-    const autor = document.getElementById('post-alias').value.trim() || "Anónimo";
+    const asunto = document.getElementById('post-subject').value.trim();
     const contenido = document.getElementById('post-text').value.trim();
-    if (!contenido) return;
+    const autor = document.getElementById('post-alias').value.trim() || "Anónimo";
+    
+    if (!asunto || !contenido) {
+      alert("Por favor escribe al menos un asunto y el detalle de tu mensaje.");
+      return;
+    }
 
     posts.unshift({
       id: Date.now(),
+      asunto,
+      contenido,
       autor,
       flair: "Comunidad",
-      contenido,
       votos: 1,
       comentarios: []
     });
 
+    document.getElementById('post-subject').value = "";
     document.getElementById('post-text').value = "";
+    document.getElementById('post-alias').value = "";
     guardarYRenderizar();
   }
 
@@ -413,7 +425,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   }
 
   function renderizarComentarios(comentarios, postId, nivel = 0) {
-    // Ordenar por votos como en Reddit
     const ordenados = [...comentarios].sort((a, b) => b.votos - a.votos);
     return ordenados.map(c => `
       <div style="margin-left: ${nivel > 0 ? '20px' : '0'}; border-left: 2px solid #cbd5e1; padding-left: 12px; margin-top: 12px;">
@@ -445,15 +456,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span style="font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 4px;">${post.votos}</span>
         </div>
 
-        <!-- Contenido del post y sus hilos -->
+        <!-- Contenido empezando por el Asunto -->
         <div style="flex: 1;">
-          <div style="font-size: 12px; color: #64748b; margin-bottom: 6px;">
-            Publicado por <strong style="color: #0f172a;">${post.autor}</strong>
-            <span style="background: #ccfbf1; color: #0f766e; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; margin-left: 6px;">${post.flair}</span>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;">
+            <span style="background: #ccfbf1; color: #0f766e; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;">${post.flair}</span>
+            <h3 style="margin: 0; font-size: 17px; color: #0f172a; line-height: 1.3;">${post.asunto}</h3>
           </div>
-          <p style="margin: 0 0 12px; font-size: 15px; color: #0f172a; line-height: 1.5;">${post.contenido}</p>
+          <p style="margin: 0 0 10px; font-size: 14px; color: #334155; line-height: 1.5;">${post.contenido}</p>
+          <div style="font-size: 12px; color: #64748b; margin-bottom: 12px;">
+            Publicado por <strong style="color: #475569;">${post.autor}</strong>
+          </div>
 
-          <!-- Caja para comentar directamente en el post -->
+          <!-- Caja para comentar -->
           <div style="display: flex; gap: 8px; margin-bottom: 12px;">
             <input id="comment-input-${post.id}" type="text" placeholder="Añadir un comentario de apoyo..." style="flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
             <button onclick="agregarComentario(${post.id})" style="background: #334155; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;">Comentar</button>
