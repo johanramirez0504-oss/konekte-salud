@@ -502,40 +502,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                   <button type="button" class="px-3 py-1.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm">Grabar</button>
                 </div>
-
-                <!-- Privacy Reassurance Notice -->
-                <div class="flex items-start gap-gutter-sm p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
-                  <span class="material-symbols-outlined text-success text-body-lg shrink-0" aria-hidden="true">lock</span>
-                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" data-i18n="privacyNotice">
-                    Privacidad garantizada: no guardamos dirección IP, ubicación ni datos de identificación.
-                  </p>
-                </div>
-
-                <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
-                  <span data-design-text-token="label-lg" data-i18n="publishBtn">Publicar de forma anónima</span>
-                </button>
-              </form>
-            </div>
-
-            <!-- Right Column: Filter Tabs & Testimony Cards -->
-            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
-              <!-- COMPONENT: tabs-horizontal -->
-              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
-                <div role="tablist" aria-label="Filtrar testimonios por tema" class="flex flex-wrap items-center gap-gutter-sm">
-                  <button role="tab" aria-selected="true" onclick="filterForum(&#39;all&#39;, this)" class="forum-tab px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
-                    <span data-design-text-token="label-md">Salud Materna</span>
-                  </button>
-                  <button role="tab" aria-selected="false" onclick="filterForum(&#39;Atención Hospitalaria&#39;, this)" class="forum-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
-                    <span data-design-text-token="label-md">Atención Hospitalaria</span>
-                  </button>
-                  <button role="tab" aria-selected="false" onclick="filterForum(&#39;Barreras de Idioma&#39;, this)" class="forum-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
-                    <span data-design-text-token="label-md">Barreras de Idioma</span>
-                  </button>
-                  <button role="tab" aria-selected="false" onclick="filterForum(&#39;Otras Discriminaciones&#39;, this)" class="forum-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
-                    <span data-design-text-token="label-md">Otras Discriminaciones</span>
-                  </button>
-                </div>
-              </div>
       </section>
 
       <!-- 5. Transparent & Traceable Aid (Donations) Section -->
