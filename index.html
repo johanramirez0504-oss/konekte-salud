@@ -219,13 +219,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Hero CTAs -->
             <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <!-- COMPONENT: button-primary -->
-              <a href="#foro-reddit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-body-lg" aria-hidden="true"></span>
+              <a href="#foro" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">forum</span>
                 <span data-design-text-token="label-lg" data-i18n="ctaShare">Compartir experiencia anónima</span>
               </a>
-              <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px; padding: 20px; max-width: 750px; margin: 20px auto; font-family: system-ui, sans-serif;">
- 
-    
+
+              <!-- COMPONENT: button-tertiary -->
+              <a href="#derechos" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">gavel</span>
+                <span data-design-text-token="label-lg" data-i18n="ctaRights">Conocer mis derechos</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Editorial Illustration -->
+          <div class="lg:col-span-5">
+            <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest shadow-sm">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0U46C02DnrSzFZnO-9K0CVKFCrzjMxq4UIDlbYKNfKA&s=10" alt="Apoyo salud materna" class="w-full h-72 lg:h-80 object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- 3. Interactive Audio Podcast Player Section -->
       <section id="podcast" class="py-gutter-xl bg-light-surface-container-low border-b border-light-outline-variant">
@@ -271,70 +285,331 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
+      <!-- 4. Anonymous Community Forum Section -->
+     <section id="foro-reddit" style="max-width: 800px; margin: 40px auto; font-family: system-ui, sans-serif; padding: 0 16px;">
+  <h2 style="font-size: 24px; color: #0f172a; margin-bottom: 8px;">Foro Comunitario (Hilos de Apoyo)</h2>
+  <p style="color: #475569; font-size: 14px; margin-bottom: 20px;">Comparte tu experiencia de forma anónima o responde en los hilos para brindar orientación.</p>
 
-
-<style>
-  #foro-reddit {
-    width: 92vw !important;
-    max-width: 1200px !important;
-    margin: 40px auto !important;
-    padding: 0 16px !important;
-    box-sizing: border-box !important;
-    position: relative !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    font-family: system-ui, sans-serif;
-  }
-  .foro-grid-horizontal {
-    display: grid !important;
-    grid-template-columns: 360px 1fr !important;
-    gap: 28px !important;
-    align-items: start !important;
-    width: 100% !important;
-  }
-  @media (max-width: 850px) {
-    .foro-grid-horizontal {
-      grid-template-columns: 1fr !important;
-    }
-  }
-</style>
-
-<section id="foro-reddit">
-  <div style="margin-bottom: 20px;">
-    <h2 style="font-size: 26px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Foro Comunitario (Hilos de Apoyo)</h2>
-    <p style="color: #475569; font-size: 15px; margin: 0;">Comparte tu experiencia de forma anónima o responde en los hilos para brindar orientación.</p>
+  <!-- Formulario para nuevo testimonio -->
+  <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+    <input id="post-alias" type="text" placeholder="Alias (ej. Marie, Anónimo)" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px;">
+    <textarea id="post-text" rows="3" placeholder="Escribe aquí tu testimonio o consulta..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px;"></textarea>
+    <button onclick="crearPublicacion()" style="background: #0f766e; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;">Publicar testimonio</button>
   </div>
 
-  <div class="foro-grid-horizontal">
-    <!-- Columna Izquierda: Formulario -->
-    <aside style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-      <h3 style="margin: 0 0 14px; font-size: 17px; font-weight: 700; color: #0f172a;">Nuevo testimonio o consulta</h3>
-      
-      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Asunto o título</label>
-      <input id="post-subject" type="text" placeholder="Ej. Duda sobre chequeo prenatal..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 12px; font-size: 14px; font-weight: 600;">
-      
-      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Tu experiencia</label>
-      <textarea id="post-text" rows="4" placeholder="Cuéntanos aquí los detalles..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 12px; font-size: 14px; resize: vertical;"></textarea>
-      
-      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Alias (opcional)</label>
-      <input id="post-alias" type="text" placeholder="Por defecto: Anónimo" style="width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 13px;">
-      
-      <button type="button" onclick="crearPublicacion()" style="width: 100%; background: #0f766e; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;">
-        Publicar hilo
-      </button>
-
-      <p style="margin: 14px 0 0; font-size: 12px; color: #64748b; line-height: 1.4;">
-        🔒 <strong>Privacidad garantizada:</strong> No pedimos cédula, ubicación ni datos personales.
-      </p>
-    </aside>
-
-    <!-- Columna Derecha: Hilos anchos -->
-    <div id="lista-posts" style="display: flex; flex-direction: column; gap: 16px; width: 100%;"></div>
-  </div>
+  <!-- Contenedor de publicaciones -->
+  <div id="lista-posts" style="display: flex; flex-direction: column; gap: 16px;"></div>
 </section>
-        
-    
 
+<script>
+  let posts = JSON.parse(localStorage.getItem('foro_reddit_rd')) || [
+    {
+      id: 1,
+      autor: "Marie, 24 años",
+      flair: "Salud Materna",
+      contenido: "Tengo 6 meses de embarazo y me da miedo ir al chequeo prenatal porque escuché que están pidiendo documentos en la entrada del hospital. ¿Alguien sabe si me pueden negar la atención?",
+      votos: 14,
+      comentarios: [
+        {
+          id: 101,
+          autor: "Orientación Legal RD",
+          flair: "Derechos",
+          texto: "Por ley (Art. 61 de la Constitución y Ley 42-01) ningún hospital puede negarte atención prenatal o de emergencia por tu estatus migratorio. Además, el Art. 12 de la CEDAW protege tu embarazo.",
+          votos: 19,
+          respuestas: [
+            {
+              id: 102,
+              autor: "Carla M.",
+              flair: "Voluntaria",
+              texto: "Confirmo esto. Si necesitas acompañamiento para ir a tu consulta esta semana, escribe por aquí y coordinamos con una intérprete.",
+              votos: 8,
+              respuestas: []
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  function guardarYRenderizar() {
+    localStorage.setItem('foro_reddit_rd', JSON.stringify(posts));
+    renderizarForo();
+  }
+
+  function crearPublicacion() {
+    const autor = document.getElementById('post-alias').value.trim() || "Anónimo";
+    const contenido = document.getElementById('post-text').value.trim();
+    if (!contenido) return;
+
+    posts.unshift({
+      id: Date.now(),
+      autor,
+      flair: "Comunidad",
+      contenido,
+      votos: 1,
+      comentarios: []
+    });
+
+    document.getElementById('post-text').value = "";
+    guardarYRenderizar();
+  }
+
+  function votarPost(id) {
+    const post = posts.find(p => p.id === id);
+    if (post) { post.votos++; guardarYRenderizar(); }
+  }
+
+  function agregarComentario(postId, parentCommentId = null) {
+    const inputId = parentCommentId ? `reply-input-${parentCommentId}` : `comment-input-${postId}`;
+    const inputEl = document.getElementById(inputId);
+    const texto = inputEl.value.trim();
+    if (!texto) return;
+
+    const nuevoComentario = {
+      id: Date.now(),
+      autor: "Usuario Comunidad",
+      flair: "Apoyo",
+      texto,
+      votos: 1,
+      respuestas: []
+    };
+
+    const post = posts.find(p => p.id === postId);
+    if (!parentCommentId) {
+      post.comentarios.push(nuevoComentario);
+    } else {
+      const buscarYAgregar = (lista) => {
+        for (let c of lista) {
+          if (c.id === parentCommentId) {
+            c.respuestas.push(nuevoComentario);
+            return true;
+          }
+          if (c.respuestas.length && buscarYAgregar(c.respuestas)) return true;
+        }
+        return false;
+      };
+      buscarYAgregar(post.comentarios);
+    }
+
+    guardarYRenderizar();
+  }
+
+  function votarComentario(postId, commentId) {
+    const post = posts.find(p => p.id === postId);
+    const buscarYVotar = (lista) => {
+      for (let c of lista) {
+        if (c.id === commentId) { c.votos++; return true; }
+        if (c.respuestas.length && buscarYVotar(c.respuestas)) return true;
+      }
+      return false;
+    };
+    buscarYVotar(post.comentarios);
+    guardarYRenderizar();
+  }
+
+  function toggleCajaRespuesta(id) {
+    const box = document.getElementById(`box-${id}`);
+    box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+  }
+
+  function renderizarComentarios(comentarios, postId, nivel = 0) {
+    // Ordenar por votos como en Reddit
+    const ordenados = [...comentarios].sort((a, b) => b.votos - a.votos);
+    return ordenados.map(c => `
+      <div style="margin-left: ${nivel > 0 ? '20px' : '0'}; border-left: 2px solid #cbd5e1; padding-left: 12px; margin-top: 12px;">
+        <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;">
+          <strong style="color: #0f172a;">${c.autor}</strong>
+          <span style="background: #e2e8f0; color: #334155; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-left: 6px;">${c.flair}</span>
+        </div>
+        <p style="margin: 0 0 6px; font-size: 14px; color: #1e293b; line-height: 1.4;">${c.texto}</p>
+        <div style="display: flex; gap: 12px; align-items: center; font-size: 12px;">
+          <button onclick="votarComentario(${postId}, ${c.id})" style="background: none; border: none; color: #0f766e; font-weight: 600; cursor: pointer; padding: 0;">▲ ${c.votos}</button>
+          <button onclick="toggleCajaRespuesta(${c.id})" style="background: none; border: none; color: #475569; cursor: pointer; padding: 0;">Responder</button>
+        </div>
+        <div id="box-${c.id}" style="display: none; gap: 8px; margin-top: 8px;">
+          <input id="reply-input-${c.id}" type="text" placeholder="Escribe una respuesta al hilo..." style="flex: 1; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
+          <button onclick="agregarComentario(${postId}, ${c.id})" style="background: #0f766e; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;">Enviar</button>
+        </div>
+        ${c.respuestas.length ? renderizarComentarios(c.respuestas, postId, nivel + 1) : ''}
+      </div>
+    `).join('');
+  }
+
+  function renderizarForo() {
+    const contenedor = document.getElementById('lista-posts');
+    contenedor.innerHTML = posts.map(post => `
+      <article style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; gap: 14px;">
+        <!-- Columna de votos estilo Reddit -->
+        <div style="display: flex; flex-direction: column; align-items: center; min-width: 36px;">
+          <button onclick="votarPost(${post.id})" style="background: #f1f5f9; border: none; border-radius: 6px; padding: 6px 8px; cursor: pointer; color: #0f766e; font-weight: bold;">▲</button>
+          <span style="font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 4px;">${post.votos}</span>
+        </div>
+
+        <!-- Contenido del post y sus hilos -->
+        <div style="flex: 1;">
+          <div style="font-size: 12px; color: #64748b; margin-bottom: 6px;">
+            Publicado por <strong style="color: #0f172a;">${post.autor}</strong>
+            <span style="background: #ccfbf1; color: #0f766e; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; margin-left: 6px;">${post.flair}</span>
+          </div>
+          <p style="margin: 0 0 12px; font-size: 15px; color: #0f172a; line-height: 1.5;">${post.contenido}</p>
+
+          <!-- Caja para comentar directamente en el post -->
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input id="comment-input-${post.id}" type="text" placeholder="Añadir un comentario de apoyo..." style="flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
+            <button onclick="agregarComentario(${post.id})" style="background: #334155; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;">Comentar</button>
+          </div>
+
+          <!-- Hilos anidados -->
+          <div>${renderizarComentarios(post.comentarios, post.id)}</div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  renderizarForo();
+</script>
+
+                </label>
+
+                <div id="composer-text-area" class="flex flex-col gap-gutter-xs">
+                  <label for="input-story" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tu testimonio</label>
+                  <textarea id="input-story" rows="4" placeholder="Escribe aquí de forma segura y anónima..." class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary-container"></textarea>
+                </div>
+
+                <div id="composer-voice-area" class="hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-10 h-10 rounded-full bg-terracotta-soft text-light-secondary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+                    </span>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nota de voz anónima</span>
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Distorsión automática de voz disponible</span>
+                    </div>
+                  </div>
+                  <button type="button" class="px-3 py-1.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm">Grabar</button>
+                </div>
+
+                <!-- Privacy Reassurance Notice -->
+                <div class="flex items-start gap-gutter-sm p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-success text-body-lg shrink-0" aria-hidden="true">lock</span>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" data-i18n="privacyNotice">
+                    Privacidad garantizada: no guardamos dirección IP, ubicación ni datos de identificación.
+                  </p>
+                </div>
+
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" data-i18n="publishBtn">Publicar de forma anónima</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right Column: Filter Tabs & Testimony Cards -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <!-- COMPONENT: tabs-horizontal -->
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+                <div role="tablist" aria-label="Filtrar testimonios por tema" class="flex flex-wrap items-center gap-gutter-sm">
+                  <button role="tab" aria-selected="true" onclick="filterForum(&#39;all&#39;, this)" class="forum-tab px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Salud Materna</span>
+                  </button>
+                  <button role="tab" aria-selected="false" onclick="filterForum(&#39;Atención Hospitalaria&#39;, this)" class="forum-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Atención Hospitalaria</span>
+                  </button>
+                  <button role="tab" aria-selected="false" onclick="filterForum(&#39;Barreras de Idioma&#39;, this)" class="forum-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Barreras de Idioma</span>
+                  </button>
+                  <button role="tab" aria-selected="false" onclick="filterForum(&#39;Otras Discriminaciones&#39;, this)" class="forum-tab px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+                    <span data-design-text-token="label-md">Otras Discriminaciones</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Testimony Cards List -->
+              <div id="forum-cards" class="flex flex-col gap-gutter-md">
+                <!-- Card 1 -->
+                <article data-topic="Atención Hospitalaria" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="forum-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-teal-soft text-light-primary font-label text-label-md flex items-center justify-center">M</span>
+                      <div>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Marie, 24 años</h4>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hace 2 horas • Santo Domingo</span>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Atención Hospitalaria</span>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    En la clínica me pidieron documentos antes de revisar mis contracciones. Recordé el Artículo 61 y pedí hablar con trabajo social; finalmente me atendieron con respeto.
+                  </p>
+                  <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat_bubble</span>
+                      <span data-design-text-token="body-sm">12 respuestas de apoyo</span>
+                    </span>
+                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addSupport(this)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">favorite</span>
+                      <span data-design-text-token="label-md">Brindar apoyo (<span class="support-count tabular-nums">18</span>)</span>
+                    </button>
+                  </footer>
+                </article>
+
+                <!-- Card 2 -->
+                <article data-topic="Barreras de Idioma" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="forum-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-terracotta-soft text-light-secondary font-label text-label-md flex items-center justify-center">N</span>
+                      <div>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nadine, 29 años</h4>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ayer • Santiago</span>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-terracotta-soft text-light-on-secondary-container font-label text-label-sm">Barreras de Idioma</span>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    No entendía las indicaciones sobre los análisis de hierro. Una voluntaria de Konekte Salud me tradujo en kreyòl por llamada y pude completar mi control prenatal.
+                  </p>
+                  <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat_bubble</span>
+                      <span data-design-text-token="body-sm">8 respuestas de apoyo</span>
+                    </span>
+                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addSupport(this)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">favorite</span>
+                      <span data-design-text-token="label-md">Brindar apoyo (<span class="support-count tabular-nums">24</span>)</span>
+                    </button>
+                  </footer>
+                </article>
+
+                <!-- Card 3 -->
+                <article data-topic="Salud Materna" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="forum-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+                  <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-teal-soft text-light-primary font-label text-label-md flex items-center justify-center">C</span>
+                      <div>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Chantal, 21 años</h4>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hace 2 días • La Romana</span>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Salud Materna</span>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                    Tenía miedo de ir sola a mi primer chequeo de 6 meses. Gracias al transporte seguro y el kit prenatal me sentí acompañada y tranquila todo el camino.
+                  </p>
+                  <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat_bubble</span>
+                      <span data-design-text-token="body-sm">15 respuestas de apoyo</span>
+                    </span>
+                    <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="addSupport(this)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">favorite</span>
+                      <span data-design-text-token="label-md">Brindar apoyo (<span class="support-count tabular-nums">31</span>)</span>
+                    </button>
+                  </footer>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- 5. Transparent & Traceable Aid (Donations) Section -->
       <section id="ayuda" class="py-gutter-xl lg:py-section border-b border-light-outline-variant bg-light-surface-container-low">
