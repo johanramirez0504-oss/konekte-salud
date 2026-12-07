@@ -275,24 +275,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <style>
   #foro-reddit {
-    width: 100% !important;
+    width: 92vw !important;
     max-width: 1200px !important;
     margin: 40px auto !important;
-    padding: 0 24px !important;
+    padding: 0 16px !important;
     box-sizing: border-box !important;
-    grid-column: 1 / -1 !important; /* Lo saca de cualquier columna estrecha */
+    position: relative !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
     font-family: system-ui, sans-serif;
   }
   .foro-grid-horizontal {
-    display: grid;
-    grid-template-columns: 360px 1fr;
-    gap: 28px;
-    align-items: start;
-    width: 100%;
+    display: grid !important;
+    grid-template-columns: 360px 1fr !important;
+    gap: 28px !important;
+    align-items: start !important;
+    width: 100% !important;
   }
   @media (max-width: 850px) {
     .foro-grid-horizontal {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr !important;
     }
   }
 </style>
