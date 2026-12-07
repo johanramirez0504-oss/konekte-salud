@@ -250,42 +250,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <img src="https://epsianaswayuu.com/wp-content/uploads/Embarazada-cuerpo-entero_Mesa-de-trabajo-1-copia.png" alt="Apoyo salud materna" class="w-full h-72 lg:h-80 object-cover">
             </div>
 
-            <!-- Player Controls & Summary -->
-            <div class="lg:col-span-9 flex flex-col gap-gutter-md">
-              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-terracotta-soft text-light-on-secondary-container font-label text-label-sm">
-                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">podcasts</span>
-                  <span data-design-text-token="label-sm" data-i18n="podcastTag">Podcast bilingüe • Audio informativo</span>
-                </span>
-                <span data-design-text-token="mono-md" id="podcast-timer" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">01:12 / 03:45</span>
-              </div>
+           <!-- Etiqueta y Duración -->
+<div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+  <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-terracotta-soft text-light-on-secondary-container font-label text-label-sm">
+    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">smart_display</span>
+    <span>Video tutorial • Guía práctica bilingüe</span>
+  </span>
+  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Guía paso a paso</span>
+</div>
 
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface" data-i18n="podcastTitle">
-                Voces sin Fronteras – Episodio 1: Salud materna y derechos en RD
-              </h2>
+<!-- Título del Tutorial -->
+<h2 class="font-headline text-headline-md text-light-on-surface">
+  Guía Visual: Cómo ejercer tus derechos de salud materna y usar Konekte Salud
+</h2>
 
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-i18n="podcastSummary">
-                Conversamos sobre cómo la Convención CEDAW y el derecho constitucional a la salud protegen tu atención prenatal y parto en cualquier hospital público del país.
-              </p>
+<!-- Descripción -->
+<p class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+  Aprende paso a paso cómo exigir atención prenatal gratuita respaldada por la Constitución y la CEDAW, cómo publicar de forma anónima en el foro y cómo solicitar apoyo seguro.
+</p>
 
-              <!-- Interactive Waveform + Play/Pause -->
-              <div class="flex items-center gap-gutter-md pt-gutter-xs">
-                <!-- COMPONENT: button-icon -->
-                <button id="podcast-play-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="togglePodcast()" aria-label="Reproducir o pausar episodio" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change shrink-0">
-                  <span id="podcast-play-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
-                </button>
-
-                <!-- Interactive Waveform Bars -->
-                <div id="waveform-container" class="flex-1 flex items-center gap-1 h-12 cursor-pointer" role="slider" aria-label="Progreso del episodio" aria-valuemin="0" aria-valuemax="225" aria-valuenow="72" tabindex="0">
-                  <!-- Bars generated/styled cleanly -->
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Anonymous Community Forum Section -->
+<!-- Reproductor de Video -->
+<div class="pt-gutter-sm w-full">
+  <video controls class="w-full rounded-xl shadow-md bg-black aspect-video">
+    <source src="media/tutorial.mp4" type="video/mp4">
+    Tu navegador no soporta la reproducción de video.
+  </video>
+</div>      <!-- 4. Anonymous Community Forum Section -->
      <section id="foro-reddit" style="max-width: 800px; margin: 40px auto; font-family: system-ui, sans-serif; padding: 0 16px;">
   <h2 style="font-size: 24px; color: #0f172a; margin-bottom: 8px;">Foro comunitario (hilos de apoyo)</h2>
   <p style="color: #475569; font-size: 14px; margin-bottom: 20px;">Comparte tu experiencia de forma anónima o responde en los hilos para brindar orientación.</p>
