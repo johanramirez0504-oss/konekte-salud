@@ -271,56 +271,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-     <style>
-  /* Diseño horizontal en escritorio y adaptable en celular */
-  .foro-layout {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    gap: 24px;
-    align-items: start;
-  }
-  .foro-sidebar {
-    position: sticky;
-    top: 20px;
-  }
-  @media (max-width: 820px) {
-    .foro-layout {
-      grid-template-columns: 1fr;
-    }
-    .foro-sidebar {
-      position: static;
-    }
-  }
-</style>
 
-<section id="foro-reddit" style="max-width: 1180px; margin: 40px auto; font-family: system-ui, sans-serif; padding: 0 20px;">
-  <div style="margin-bottom: 24px;">
-    <h2 style="font-size: 26px; color: #0f172a; margin: 0 0 6px;">Foro Comunitario (Hilos de Apoyo)</h2>
-    <p style="color: #475569; font-size: 15px; margin: 0;">Comparte tu experiencia de forma anónima o responde en los hilos para brindar orientación.</p>
-  </div>
 
-  <div class="foro-layout">
-    <!-- Columna Izquierda: Formulario de publicación -->
-    <aside class="foro-sidebar" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px;">
-      <h3 style="margin: 0 0 12px; font-size: 17px; color: #0f172a;">Nuevo testimonio o consulta</h3>
-      
-      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Asunto o título</label>
-      <input id="post-subject" type="text" placeholder="Ej. Duda sobre chequeo prenatal..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 12px; font-size: 14px; font-weight: 600;">
-      
-      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Tu experiencia</label>
-      <textarea id="post-text" rows="4" placeholder="Cuéntanos aquí los detalles..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 12px; font-size: 14px; resize: vertical;"></textarea>
-      
-      <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Alias (opcional)</label>
-      <input id="post-alias" type="text" placeholder="Por defecto: Anónimo" style="width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 13px;">
-      
-      <button type="button" onclick="crearPublicacion()" style="width: 100%; background: #0f766e; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;">
-        Publicar hilo
-      </button>
+            <style>
+        .foro-layout {
+          display: grid;
+          grid-template-columns: 350px 1fr;
+          gap: 24px;
+          align-items: start;
+        }
+        .foro-sidebar {
+          position: sticky;
+          top: 20px;
+        }
+        @media (max-width: 820px) {
+          .foro-layout {
+            grid-template-columns: 1fr;
+          }
+          .foro-sidebar {
+            position: static;
+          }
+        }
+      </style>
 
-      <p style="margin: 14px 0 0; font-size: 12px; color: #64748b; line-height: 1.4;">
-        🔒 <strong>Privacidad garantizada:</strong> No pedimos cédula, ubicación ni datos personales.
-      </p>
-    </aside>
+      <section id="foro-reddit" style="max-width: 1180px; margin: 40px auto; font-family: system-ui, sans-serif; padding: 0 20px;">
+        <div style="margin-bottom: 24px;">
+          <h2 style="font-size: 26px; color: #0f172a; margin: 0 0 6px;">Foro Comunitario (Hilos de Apoyo)</h2>
+          <p style="color: #475569; font-size: 15px; margin: 0;">Comparte tu experiencia de forma anónima o responde en los hilos para brindar orientación.</p>
+        </div>
+
+        <div class="foro-layout">
+          <!-- Columna Izquierda: Formulario de publicación -->
+          <aside class="foro-sidebar" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px;">
+            <h3 style="margin: 0 0 12px; font-size: 17px; color: #0f172a;">Nuevo testimonio o consulta</h3>
+            
+            <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Asunto o título</label>
+            <input id="post-subject" type="text" placeholder="Ej. Duda sobre chequeo prenatal..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 12px; font-size: 14px; font-weight: 600;">
+            
+            <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Tu experiencia</label>
+            <textarea id="post-text" rows="4" placeholder="Cuéntanos aquí los detalles..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 12px; font-size: 14px; resize: vertical;"></textarea>
+            
+            <label style="display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px;">Alias (opcional)</label>
+            <input id="post-alias" type="text" placeholder="Por defecto: Anónimo" style="width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 14px; font-size: 13px;">
+            
+            <button type="button" onclick="crearPublicacion()" style="width: 100%; background: #0f766e; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;">
+              Publicar hilo
+            </button>
+
+            <p style="margin: 14px 0 0; font-size: 12px; color: #64748b; line-height: 1.4;">
+              🔒 <strong>Privacidad garantizada:</strong> No pedimos cédula, ubicación ni datos personales.
+            </p>
+          </aside>
+
+          <!-- Columna Derecha: Lista amplia de hilos -->
+          <div id="lista-posts" style="display: flex; flex-direction: column; gap: 16px;"></div>
+        </div>
+      </section>
+
+        
+    
 
 
       <!-- 5. Transparent & Traceable Aid (Donations) Section -->
