@@ -964,5 +964,66 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     renderWaveform();
   </script>
 
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Buscar todos los botones de donación en las tarjetas
+    const botonesDonar = Array.from(document.querySelectorAll('button')).filter(btn => 
+      btn.innerText && btn.innerText.toLowerCase().includes('donar a este kit')
+    );
 
+    botonesDonar.forEach((boton) => {
+      boton.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Ubicar la tarjeta completa a la que pertenece este botón
+        const tarjeta = boton.closest('article') || boton.closest('div.rounded-lg') || boton.parentElement.parentElement;
+        if (!tarjeta) return;
+
+        // Pedir el monto de aporte simulado
+        const entrada = prompt("¿Cuánto deseas aportar a este kit? (RD$)", "500");
+        const aporte = parseFloat(entrada);
+
+        if (isNaN(aporte) || aporte <= 0) return;
+
+        // Extraer la meta del título (ej. "Kit Prenatal Básico (RD$ 2,500)")
+        const tituloEl = tarjeta.querySelector('h3, h4');
+        const matchMeta = tituloEl ? tituloEl.innerText.replace(/,/g, '').match(/(\d+)/) : null;
+        const meta = matchMeta ? parseFloat(matchMeta[1]) : 2500;
+
+        // Buscar dentro de la tarjeta el texto que dice "RD$ ... recaudados"
+        const elementosTexto = tarjeta.querySelectorAll('span, p, div');
+        elementosTexto.forEach(el => {
+          if (el.children.length === 0 && el.innerText.includes('recaudados')) {
+            const matchActual = el.innerText.replace(/,/g, '').match(/(\d+)/);
+            const actual = matchActual ? parseFloat(matchActual[1]) : 0;
+            const nuevoTotal = actual + aporte;
+            const nuevoPorcentaje = Math.min(100, Math.round((nuevoTotal / meta) * 100));
+
+            // Actualizar texto de monto recaudado
+            el.innerText = `RD$ ${nuevoTotal.toLocaleString('en-US')} recaudados`;
+
+            // Actualizar texto de porcentaje si existe al lado
+            const contenedorProgreso = el.parentElement;
+            if (contenedorProgreso) {
+              contenedorProgreso.querySelectorAll('span').forEach(sp => {
+                if (sp.innerText.includes('%')) {
+                  sp.innerText = `${nuevoPorcentaje}%`;
+                }
+              });
+            }
+
+            // Mover visualmente la barra de progreso
+            const barra = tarjeta.querySelector('[style*="width"]');
+            if (barra) {
+              barra.style.width = `${nuevoPorcentaje}%`;
+              barra.style.transition = 'width 0.4s ease';
+            }
+          }
+        });
+
+        alert(`¡Gracias! Se registró tu aporte simulado de RD$ ${aporte.toLocaleString('en-US')} a través de la ONG aliada.`);
+      });
+    });
+  });
+</script>
 </body></html>
