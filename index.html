@@ -227,29 +227,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
     <h3 style="margin: 0; color: #0f766e; font-size: 18px;">Conoce tus derechos / Konnen dwa ou yo</h3>
     
-    <!-- Botones de voz en Español y Creole -->
-    <div style="display: flex; gap: 8px;">
-      <button id="btn-voz-es" type="button" onclick="leerBilingue('texto-es', 'es', 'btn-voz-es')" style="background: #0f766e; color: white; border: none; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;">
-        🔊 Español
-      </button>
-      <button id="btn-voz-ht" type="button" onclick="leerBilingue('texto-ht', 'ht', 'btn-voz-ht')" style="background: #0369a1; color: white; border: none; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;">
-        🔊 Kreyòl
-      </button>
-    </div>
-  </div>
-
-  <!-- Texto en Español -->
-  <p id="texto-es" style="margin: 0 0 10px; color: #1e293b; font-size: 15px; line-height: 1.5;">
-    <strong>Español:</strong> Según el artículo 61 de la Constitución Dominicana y el artículo 12 de la CEDAW, toda mujer embarazada tiene derecho a recibir atención médica prenatal, parto y posparto de forma digna y gratuita, sin importar su nacionalidad o estatus migratorio.
-  </p>
-
-  <!-- Texto en Criollo Haitiano -->
-  <p id="texto-ht" style="margin: 0; color: #334155; font-size: 15px; line-height: 1.5; border-top: 1px dashed #99f6e4; padding-top: 10px;">
-    <strong>Kreyòl:</strong> Dapre atik 61 Konstitisyon Dominikèn nan ak atik 12 CEDAW, tout fanm ansent gen dwa resevwa swen medikal anvan akouchman, pandan akouchman ak apre akouchman gratis epi nan diyite, kèlkeswa nasyonalite li oswa sitiyasyon migratwa li.
-  </p>
-</div>
-
-              <<div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 20px; max-width: 750px; margin: 20px auto; font-family: system-ui, sans-serif;">
+   <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 20px; max-width: 750px; margin: 20px auto; font-family: system-ui, sans-serif;">
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
     <h3 style="margin: 0; color: #0f766e; font-size: 18px;">Conoce tus derechos / Konnen dwa ou yo</h3>
     
@@ -274,7 +252,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <strong>Kreyòl:</strong> Dapre atik 61 Konstitisyon Dominikèn nan ak atik 12 CEDAW, tout fanm ansent gen dwa resevwa swen medikal anvan akouchman, pandan akouchman ak apre akouchman gratis epi nan diyite, kèlkeswa nasyonalite li oswa sitiyasyon migratwa li.
   </p>
 </div>
-    <script>
+<script>
   let botonActivo = null;
 
   // Precargar voces del navegador
@@ -347,6 +325,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     });
   });
 </script>
+
 
 
 
