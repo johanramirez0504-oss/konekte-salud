@@ -286,52 +286,189 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- 4. Anonymous Community Forum Section -->
-      <section id="foro" class="py-gutter-xl lg:py-section border-b border-light-outline-variant bg-light-surface">
-        <div class="max-w-6xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
-          <div class="flex flex-col gap-gutter-sm max-w-2xl">
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-i18n="forumHeading">
-              Foro Comunitario Anónimo
-            </h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant" data-i18n="forumSub">
-              Comparte lo que viviste en consultas o hospitales y recibe acompañamiento de otras madres y promotoras de salud.
-            </p>
+     <section id="foro-reddit" style="max-width: 800px; margin: 40px auto; font-family: system-ui, sans-serif; padding: 0 16px;">
+  <h2 style="font-size: 24px; color: #0f172a; margin-bottom: 8px;">Foro Comunitario (Hilos de Apoyo)</h2>
+  <p style="color: #475569; font-size: 14px; margin-bottom: 20px;">Comparte tu experiencia de forma anónima o responde en los hilos para brindar orientación.</p>
+
+  <!-- Formulario para nuevo testimonio -->
+  <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 24px;">
+    <input id="post-alias" type="text" placeholder="Alias (ej. Marie, Anónimo)" style="width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px;">
+    <textarea id="post-text" rows="3" placeholder="Escribe aquí tu testimonio o consulta..." style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px; font-size: 14px;"></textarea>
+    <button onclick="crearPublicacion()" style="background: #0f766e; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer;">Publicar testimonio</button>
+  </div>
+
+  <!-- Contenedor de publicaciones -->
+  <div id="lista-posts" style="display: flex; flex-direction: column; gap: 16px;"></div>
+</section>
+
+<script>
+  let posts = JSON.parse(localStorage.getItem('foro_reddit_rd')) || [
+    {
+      id: 1,
+      autor: "Marie, 24 años",
+      flair: "Salud Materna",
+      contenido: "Tengo 6 meses de embarazo y me da miedo ir al chequeo prenatal porque escuché que están pidiendo documentos en la entrada del hospital. ¿Alguien sabe si me pueden negar la atención?",
+      votos: 14,
+      comentarios: [
+        {
+          id: 101,
+          autor: "Orientación Legal RD",
+          flair: "Derechos",
+          texto: "Por ley (Art. 61 de la Constitución y Ley 42-01) ningún hospital puede negarte atención prenatal o de emergencia por tu estatus migratorio. Además, el Art. 12 de la CEDAW protege tu embarazo.",
+          votos: 19,
+          respuestas: [
+            {
+              id: 102,
+              autor: "Carla M.",
+              flair: "Voluntaria",
+              texto: "Confirmo esto. Si necesitas acompañamiento para ir a tu consulta esta semana, escribe por aquí y coordinamos con una intérprete.",
+              votos: 8,
+              respuestas: []
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  function guardarYRenderizar() {
+    localStorage.setItem('foro_reddit_rd', JSON.stringify(posts));
+    renderizarForo();
+  }
+
+  function crearPublicacion() {
+    const autor = document.getElementById('post-alias').value.trim() || "Anónimo";
+    const contenido = document.getElementById('post-text').value.trim();
+    if (!contenido) return;
+
+    posts.unshift({
+      id: Date.now(),
+      autor,
+      flair: "Comunidad",
+      contenido,
+      votos: 1,
+      comentarios: []
+    });
+
+    document.getElementById('post-text').value = "";
+    guardarYRenderizar();
+  }
+
+  function votarPost(id) {
+    const post = posts.find(p => p.id === id);
+    if (post) { post.votos++; guardarYRenderizar(); }
+  }
+
+  function agregarComentario(postId, parentCommentId = null) {
+    const inputId = parentCommentId ? `reply-input-${parentCommentId}` : `comment-input-${postId}`;
+    const inputEl = document.getElementById(inputId);
+    const texto = inputEl.value.trim();
+    if (!texto) return;
+
+    const nuevoComentario = {
+      id: Date.now(),
+      autor: "Usuario Comunidad",
+      flair: "Apoyo",
+      texto,
+      votos: 1,
+      respuestas: []
+    };
+
+    const post = posts.find(p => p.id === postId);
+    if (!parentCommentId) {
+      post.comentarios.push(nuevoComentario);
+    } else {
+      const buscarYAgregar = (lista) => {
+        for (let c of lista) {
+          if (c.id === parentCommentId) {
+            c.respuestas.push(nuevoComentario);
+            return true;
+          }
+          if (c.respuestas.length && buscarYAgregar(c.respuestas)) return true;
+        }
+        return false;
+      };
+      buscarYAgregar(post.comentarios);
+    }
+
+    guardarYRenderizar();
+  }
+
+  function votarComentario(postId, commentId) {
+    const post = posts.find(p => p.id === postId);
+    const buscarYVotar = (lista) => {
+      for (let c of lista) {
+        if (c.id === commentId) { c.votos++; return true; }
+        if (c.respuestas.length && buscarYVotar(c.respuestas)) return true;
+      }
+      return false;
+    };
+    buscarYVotar(post.comentarios);
+    guardarYRenderizar();
+  }
+
+  function toggleCajaRespuesta(id) {
+    const box = document.getElementById(`box-${id}`);
+    box.style.display = box.style.display === 'none' ? 'flex' : 'none';
+  }
+
+  function renderizarComentarios(comentarios, postId, nivel = 0) {
+    // Ordenar por votos como en Reddit
+    const ordenados = [...comentarios].sort((a, b) => b.votos - a.votos);
+    return ordenados.map(c => `
+      <div style="margin-left: ${nivel > 0 ? '20px' : '0'}; border-left: 2px solid #cbd5e1; padding-left: 12px; margin-top: 12px;">
+        <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;">
+          <strong style="color: #0f172a;">${c.autor}</strong>
+          <span style="background: #e2e8f0; color: #334155; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-left: 6px;">${c.flair}</span>
+        </div>
+        <p style="margin: 0 0 6px; font-size: 14px; color: #1e293b; line-height: 1.4;">${c.texto}</p>
+        <div style="display: flex; gap: 12px; align-items: center; font-size: 12px;">
+          <button onclick="votarComentario(${postId}, ${c.id})" style="background: none; border: none; color: #0f766e; font-weight: 600; cursor: pointer; padding: 0;">▲ ${c.votos}</button>
+          <button onclick="toggleCajaRespuesta(${c.id})" style="background: none; border: none; color: #475569; cursor: pointer; padding: 0;">Responder</button>
+        </div>
+        <div id="box-${c.id}" style="display: none; gap: 8px; margin-top: 8px;">
+          <input id="reply-input-${c.id}" type="text" placeholder="Escribe una respuesta al hilo..." style="flex: 1; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;">
+          <button onclick="agregarComentario(${postId}, ${c.id})" style="background: #0f766e; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;">Enviar</button>
+        </div>
+        ${c.respuestas.length ? renderizarComentarios(c.respuestas, postId, nivel + 1) : ''}
+      </div>
+    `).join('');
+  }
+
+  function renderizarForo() {
+    const contenedor = document.getElementById('lista-posts');
+    contenedor.innerHTML = posts.map(post => `
+      <article style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; gap: 14px;">
+        <!-- Columna de votos estilo Reddit -->
+        <div style="display: flex; flex-direction: column; align-items: center; min-width: 36px;">
+          <button onclick="votarPost(${post.id})" style="background: #f1f5f9; border: none; border-radius: 6px; padding: 6px 8px; cursor: pointer; color: #0f766e; font-weight: bold;">▲</button>
+          <span style="font-size: 13px; font-weight: 700; color: #0f172a; margin-top: 4px;">${post.votos}</span>
+        </div>
+
+        <!-- Contenido del post y sus hilos -->
+        <div style="flex: 1;">
+          <div style="font-size: 12px; color: #64748b; margin-bottom: 6px;">
+            Publicado por <strong style="color: #0f172a;">${post.autor}</strong>
+            <span style="background: #ccfbf1; color: #0f766e; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; margin-left: 6px;">${post.flair}</span>
+          </div>
+          <p style="margin: 0 0 12px; font-size: 15px; color: #0f172a; line-height: 1.5;">${post.contenido}</p>
+
+          <!-- Caja para comentar directamente en el post -->
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input id="comment-input-${post.id}" type="text" placeholder="Añadir un comentario de apoyo..." style="flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
+            <button onclick="agregarComentario(${post.id})" style="background: #334155; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;">Comentar</button>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            <!-- Left Column: Anonymous Composer -->
-            <div class="lg:col-span-5 bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
-              <div class="flex items-center justify-between gap-gutter-sm">
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface" data-i18n="composerTitle">Comparte tu experiencia</h3>
-                <!-- COMPONENT: tabs-with-icon -->
-                <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
-                  <div role="tablist" aria-label="Modo de testimonio" class="inline-flex items-center gap-gutter-xs p-1 rounded-md bg-light-surface-container">
-                    <button id="mode-text-btn" role="tab" aria-selected="true" type="button" onclick="setComposerMode(&#39;text&#39;)" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary shadow-sm font-label text-label-sm">
-                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit_note</span>
-                      <span data-design-text-token="label-sm">Texto</span>
-                    </button>
-                    <button id="mode-voice-btn" role="tab" aria-selected="false" type="button" onclick="setComposerMode(&#39;voice&#39;)" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm">
-                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">mic</span>
-                      <span data-design-text-token="label-sm">Voz</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
+          <!-- Hilos anidados -->
+          <div>${renderizarComentarios(post.comentarios, post.id)}</div>
+        </div>
+      </article>
+    `).join('');
+  }
 
-              <form id="testimony-form" onsubmit="submitTestimony(event)" class="flex flex-col gap-gutter-md">
-                <!-- COMPONENT: input-field-text -->
-                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Seudónimo opcional</span>
-                  <input id="input-pseudonym" type="text" placeholder="Ej. Solange, 26 años" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary-container">
-                </label>
+  renderizarForo();
+</script>
 
-                <label class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tema</span>
-                  <select id="input-topic" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container">
-                    <option value="Salud Materna">Salud Materna</option>
-                    <option value="Atención Hospitalaria">Atención Hospitalaria</option>
-                    <option value="Barreras de Idioma">Barreras de Idioma</option>
-                    <option value="Otras Discriminaciones">Otras Discriminaciones</option>
-                  </select>
                 </label>
 
                 <div id="composer-text-area" class="flex flex-col gap-gutter-xs">
